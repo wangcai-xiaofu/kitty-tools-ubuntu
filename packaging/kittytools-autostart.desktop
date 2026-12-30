@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kitty Tools
+Name[zh_CN]=Kitty Tools
+Comment=Kitty Tools daemon
+Comment[zh_CN]=Kitty Tools 常驻进程
+Exec=/usr/bin/kittytools
+Icon=kittytools
+Terminal=false
+X-GNOME-Autostart-enabled=true

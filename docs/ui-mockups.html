@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitty Tools 设置页 UI 视觉稿</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #c9c9d0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 30px 32px 38px;
+  }
+  .board { display: flex; gap: 36px; align-items: flex-start; justify-content: center; width: max-content; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+  .caption { font-size: 13px; color: #3c3c43; padding-left: 4px; letter-spacing: .2px; }
+  .caption b { color: #1d1d1f; }
+  .win {
+    width: 860px; height: 620px; border-radius: 14px; overflow: hidden;
+    display: flex; box-shadow: 0 22px 55px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.18);
+  }
+  /* ---------- 通用 ---------- */
+  .sidebar { width: 212px; flex: none; display: flex; flex-direction: column; padding: 16px 12px; }
+  .brand { padding: 0 8px; }
+  .brand .name { font-size: 15px; font-weight: 700; }
+  .brand .ver { font-size: 11px; margin-top: 2px; }
+  .nav { margin-top: 22px; display: flex; flex-direction: column; gap: 4px; }
+  .nav-item { height: 36px; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; gap: 9px; font-size: 13px; }
+  .icon { width: 21px; height: 21px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; flex: none; }
+  .content { flex: 1; padding: 26px 34px 0; display: flex; flex-direction: column; overflow: hidden; }
+  h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: .2px; }
+  .card { margin-top: 18px; border-radius: 11px; overflow: hidden; }
+  .row { padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 18px; font-size: 13px; }
+  .row:last-child { border-bottom: none !important; }
+  .row .label { font-weight: 500; }
+  .row .hint { font-size: 11px; margin-top: 3px; }
+  .seg { display: inline-flex; padding: 2px; border-radius: 8px; gap: 2px; }
+  .seg span { height: 26px; min-width: 68px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 12px; font-weight: 500; }
+  .switch { width: 44px; height: 26px; border-radius: 13px; position: relative; flex: none; }
+  .switch::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff; top: 2px; right: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .field { height: 32px; border-radius: 7px; padding: 0 10px; display: flex; align-items: center; font-size: 12px; font-family: "DejaVu Sans Mono", "Ubuntu Mono", monospace; flex: 1; }
+  .btn { height: 32px; padding: 0 14px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; white-space: nowrap; flex: none; }
+  .status { margin-top: auto; height: 36px; display: flex; align-items: center; font-size: 11px; }
+  /* ---------- 方案 A：深色 ---------- */
+  .dark { background: #1e1e1e; color: #f5f5f7; }
+  .dark .sidebar { background: #252527; border-right: 1px solid #333336; }
+  .dark .brand .ver { color: #8e8e93; }
+  .dark .nav-item { color: #c7c7cc; }
+  .dark .nav-item.active { background: #3a3a3c; color: #fff; }
+  .dark .icon { background: #0a84ff; }
+  .dark .icon.launcher { background: #5e5ce6; }
+  .dark .icon.clip { background: #ff9f0a; }
+  .dark .icon.about { background: #636366; }
+  .dark .card { background: #2c2c2e; border: 1px solid #3a3a3c; }
+  .dark .row { border-bottom: 1px solid #3a3a3c; }
+  .dark .row .hint, .dark .status { color: #98989d; }
+  .dark .seg { background: #3a3a3c; }
+  .dark .seg span { color: #d1d1d6; }
+  .dark .seg .on { background: #0a84ff; color: #fff; }
+  .dark .switch { background: #0a84ff; }
+  .dark .field { background: #1e1e1e; border: 1px solid #48484a; color: #f5f5f7; }
+  .dark .btn { background: #3a3a3c; color: #fff; border: 1px solid #48484a; }
+  .dark .btn.primary { background: #0a84ff; border-color: #0a84ff; }
+  .dark .good { color: #30d158; }
+  /* ---------- 方案 B：浅色 ---------- */
+  .light { background: #f5f5f7; color: #1d1d1f; }
+  .light .sidebar { background: #ececf0; border-right: 1px solid #dcdce0; }
+  .light .traffic { display: flex; gap: 8px; padding: 0 6px 0 4px; margin-bottom: 16px; }
+  .light .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .light .dot.red { background: #ff5f57; }
+  .light .dot.yellow { background: #febc2e; }
+  .light .dot.green { background: #28c840; }
+  .light .brand .ver { color: #8e8e93; }
+  .light .nav-item { color: #3c3c43; }
+  .light .nav-item.active { background: rgba(0,0,0,.075); color: #1d1d1f; font-weight: 500; }
+  .light .icon { background: #007aff; }
+  .light .icon.launcher { background: #5856d6; }
+  .light .icon.clip { background: #ff9500; }
+  .light .icon.about { background: #8e8e93; }
+  .light .card { background: #fff; border: 1px solid #e3e3e8; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .light .row { border-bottom: 1px solid #e8e8ed; }
+  .light .row .hint { color: #86868b; }
+  .light .seg { background: #e9e9ed; }
+  .light .seg span { color: #3c3c43; }
+  .light .seg .on { background: #fff; color: #1d1d1f; box-shadow: 0 1px 3px rgba(0,0,0,.16); }
+  .light .switch { background: #007aff; }
+  .light .field { background: #fff; border: 1px solid #cfcfd6; color: #1d1d1f; }
+  .light .btn { background: #f2f2f5; color: #1d1d1f; border: 1px solid #cfcfd6; }
+  .light .btn.primary { background: #007aff; color: #fff; border-color: #007aff; }
+  .light .status { color: #86868b; }
+  .light .good { color: #248a3d; }
+  .light .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+  .light .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34c759; }
+  .note { width: 860px; font-size: 12px; line-height: 1.6; color: #4a4a52; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <!-- 方案 A -->
+  <div class="col">
+    <div class="caption"><b>方案 A · 深色 macOS 风</b>：保留现有深色结构，换成 macOS Dark 色板 + 蓝色强调 + 开关 / 分段控件</div>
+    <div class="win dark">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="name">Kitty Tools</div>
+          <div class="ver">v0.1.0</div>
+        </div>
+        <nav class="nav">
+          <div class="nav-item active"><span class="icon">⚙</span>通用</div>
+          <div class="nav-item"><span class="icon launcher">⌕</span>启动器</div>
+          <div class="nav-item"><span class="icon clip">▤</span>剪贴板与片段</div>
+          <div class="nav-item"><span class="icon about">i</span>关于</div>
+        </nav>
+      </aside>
+      <main class="content">
+        <h1>通用</h1>
+
+        <div class="card">
+          <div class="row">
+            <div class="label">语言</div>
+            <div class="seg">
+              <span class="on">简体中文</span>
+              <span>English</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="label">开机自启</div>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row"><div class="label">全局快捷键</div></div>
+          <div class="row">
+            <div class="label">启动器</div>
+            <div style="display:flex;gap:8px;flex:1;max-width:360px">
+              <div class="field">&lt;Super&gt;space</div>
+              <div class="btn">应用</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="label">剪贴板与片段</div>
+            <div style="display:flex;gap:8px;flex:1;max-width:360px">
+              <div class="field">&lt;Super&gt;&lt;Shift&gt;v</div>
+              <div class="btn">应用</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="hint">点击输入框后按下组合键即可自动填入并生效；修改后通常无需重新登录。</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div class="label">GNOME 扩展</div>
+            <div style="font-size:12px" class="good">● 已安装</div>
+          </div>
+          <div class="row">
+            <div class="btn" style="width:100%">重新安装并启用扩展</div>
+          </div>
+        </div>
+
+        <div class="status">快捷键已更新</div>
+      </main>
+    </div>
+    <div class="note">改动范围：只换配色、强调色、圆角和控件形态，保留现有 190px 侧栏布局与所有功能位置。</div>
+  </div>
+
+  <!-- 方案 B -->
+  <div class="col">
+    <div class="caption"><b>方案 B · 浅色 macOS 系统设置风</b>：浅灰底 + 白色分组卡片 + 蓝色强调 + 彩色侧栏图标，可跟随系统浅色 / 深色</div>
+    <div class="win light">
+      <aside class="sidebar">
+        <div class="traffic"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <div class="brand">
+          <div class="name">Kitty Tools</div>
+          <div class="ver">v0.1.0</div>
+        </div>
+        <nav class="nav">
+          <div class="nav-item active"><span class="icon">⚙</span>通用</div>
+          <div class="nav-item"><span class="icon launcher">⌕</span>启动器</div>
+          <div class="nav-item"><span class="icon clip">▤</span>剪贴板与片段</div>
+          <div class="nav-item"><span class="icon about">i</span>关于</div>
+        </nav>
+      </aside>
+      <main class="content">
+        <h1>通用</h1>
+
+        <div class="card">
+          <div class="row">
+            <div class="label">语言</div>
+            <div class="seg">
+              <span class="on">简体中文</span>
+              <span>English</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="label">开机自启</div>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row"><div class="label">全局快捷键</div></div>
+          <div class="row">
+            <div class="label">启动器</div>
+            <div style="display:flex;gap:8px;flex:1;max-width:360px">
+              <div class="field">&lt;Super&gt;space</div>
+              <div class="btn">应用</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="label">剪贴板与片段</div>
+            <div style="display:flex;gap:8px;flex:1;max-width:360px">
+              <div class="field">&lt;Super&gt;&lt;Shift&gt;v</div>
+              <div class="btn">应用</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="hint">点击输入框后按下组合键即可自动填入并生效；修改后通常无需重新登录。</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div class="label">GNOME 扩展</div>
+            <div class="badge">已安装</div>
+          </div>
+          <div class="row">
+            <div class="btn" style="width:100%">重新安装并启用扩展</div>
+          </div>
+        </div>
+
+        <div class="status">所有更改已保存</div>
+      </main>
+    </div>
+    <div class="note">改动范围：窗口结构更接近 macOS 系统设置；左上角红黄绿仅视觉稿示意，实际是否自绘取决于 GPUI 窗口 API。</div>
+  </div>
+
+</div>
+</body>
+</html>

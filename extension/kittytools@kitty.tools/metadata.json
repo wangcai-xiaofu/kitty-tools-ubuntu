@@ -1,0 +1,8 @@
+{
+  "uuid": "kittytools@kitty.tools",
+  "name": "Kitty Tools",
+  "description": "Kitty Tools 的 GNOME Shell 集成：注册全局快捷键并回调 D-Bus。",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "settings-schema": "org.kittytools.extension",
+  "version": 7
+}

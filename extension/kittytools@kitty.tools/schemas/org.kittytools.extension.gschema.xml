@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.kittytools.extension" path="/org/kittytools/extension/">
+    <key name="hotkey-launcher" type="as">
+      <default>['&lt;Super&gt;space']</default>
+      <summary>启动器快捷键</summary>
+      <description>呼出启动器的全局快捷键（动作 launcher）。</description>
+    </key>
+    <key name="hotkey-clipboard" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;v']</default>
+      <summary>剪贴板面板快捷键</summary>
+      <description>呼出剪贴板历史与片段面板的全局快捷键（动作 clipboard）。默认避开 GNOME 内置的 Super+V（通知托盘）。</description>
+    </key>
+    <key name="hotkey-translate" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;t']</default>
+      <summary>翻译快捷键</summary>
+      <description>翻译主选区（为空时读剪贴板）的全局快捷键（动作 translate）。</description>
+    </key>
+    <key name="hotkey-translate-panel" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;i']</default>
+      <summary>翻译浮窗快捷键</summary>
+      <description>直接打开翻译浮窗（输入翻译）的全局快捷键（动作 translate-panel）。</description>
+    </key>
+    <key name="hotkey-screenshot" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;s']</default>
+      <summary>截图快捷键</summary>
+      <description>交互式截图的全局快捷键（动作 screenshot，走 XDG portal）。</description>
+    </key>
+    <key name="hotkey-long-screenshot" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;l']</default>
+      <summary>长截图快捷键</summary>
+      <description>长截图（滚动拼接）的全局快捷键（动作 long-screenshot）。再按一次结束。</description>
+    </key>
+    <key name="hotkey-ocr" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;o']</default>
+      <summary>OCR 快捷键</summary>
+      <description>按下后拖选屏幕区域并识别文字（动作 ocr）。</description>
+    </key>
+  </schema>
+</schemalist>

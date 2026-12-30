@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.kittytools.Daemon
+Exec=/usr/bin/kittytools

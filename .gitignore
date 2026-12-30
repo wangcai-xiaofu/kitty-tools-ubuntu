@@ -1,0 +1,8 @@
+target/
+*.deb
+.DS_Store
+dist/
+
+# 内部开发说明，不提交到公开仓库
+AGENTS.md
+PLAN.md

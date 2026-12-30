@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/kitty-core", "crates/kitty-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/wangcai-xiaofu/kitty-tools-ubuntu"
+
+[profile.release]
+lto = "thin"
